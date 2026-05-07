@@ -5,9 +5,7 @@
 @section('content')
 <div class="min-h-screen flex flex-col" style="background: linear-gradient(160deg, #0A0A0A 0%, #111008 50%, #0A0A0A 100%);">
 
-    {{-- Decorative gold line top --}}
-    <div class="h-0.5 w-full" style="background: linear-gradient(90deg, transparent, #C9A84C, transparent);"></div>
-
+    
     {{-- Content --}}
     <div class="flex-1 flex flex-col items-center justify-center px-6 py-12">
 
@@ -94,15 +92,9 @@
                 <a href="{{ route('register') }}" class="text-gold font-bold hover:text-gold-light ml-1">Daftar sekarang</a>
             </p>
         </div>
-
-        {{-- Bottom tagline --}}
-        <p class="text-gray-700 text-xs text-center mt-8 animate-fade-in-up stagger-3">
-            Lebih dari sekadar pangkas.
-        </p>
     </div>
 
-    {{-- Bottom gold line --}}
-    <div class="h-0.5 w-full" style="background: linear-gradient(90deg, transparent, #C9A84C, transparent);"></div>
+   
 </div>
 
 <script>

@@ -5,7 +5,7 @@
 @section('content')
 <div class="min-h-screen flex flex-col" style="background: linear-gradient(160deg, #0A0A0A 0%, #111008 50%, #0A0A0A 100%);">
 
-    <div class="h-0.5 w-full" style="background: linear-gradient(90deg, transparent, #C9A84C, transparent);"></div>
+    
 
     <div class="flex-1 flex flex-col items-center justify-center px-6 py-10">
 
@@ -153,7 +153,7 @@
         </div>
     </div>
 
-    <div class="h-0.5 w-full" style="background: linear-gradient(90deg, transparent, #C9A84C, transparent);"></div>
+  
 </div>
 
 <script>

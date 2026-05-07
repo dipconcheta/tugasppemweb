@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Tambah Layanan</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                background: #0a0a0a;
+                font-family: "Lato", sans-serif;
+                color: #e5e5e5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+            }
+
+            /* CARD */
+            .card {
+                width: 100%;
+                max-width: 420px;
+                background: #141414;
+                border: 1px solid #1e1e1e;
+                border-radius: 14px;
+                padding: 24px;
+            }
+
+            /* TITLE */
+            .title {
+                font-size: 16px;
+                font-weight: 700;
+                margin-bottom: 18px;
+            }
+
+            /* INPUT */
+            .inp {
+                width: 100%;
+                background: #1a1a1a;
+                border: 1px solid #2a2a2a;
+                color: #e5e5e5;
+                border-radius: 8px;
+                padding: 10px 12px;
+                font-size: 13.5px;
+                margin-top: 6px;
+            }
+            .inp:focus {
+                border-color: #c9a84c;
+                box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+                outline: none;
+            }
+
+            /* LABEL */
+            .lbl {
+                font-size: 11px;
+                color: #666;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+
+            /* BUTTON */
+            .btn {
+                padding: 9px 16px;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 700;
+                cursor: pointer;
+                border: none;
+            }
+
+            .btn-gold {
+                background: #c9a84c;
+                color: #000;
+            }
+            .btn-gold:hover {
+                background: #e8c96a;
+            }
+
+            .btn-ghost {
+                background: transparent;
+                border: 1px solid #2a2a2a;
+                color: #777;
+            }
+            .btn-ghost:hover {
+                border-color: #444;
+                color: #ccc;
+            }
+
+            /* ACTION */
+            .actions {
+                display: flex;
+                justify-content: flex-end;
+                gap: 10px;
+                margin-top: 18px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="card">
+            <p class="title">Tambah Layanan</p>
+
+            <form onsubmit="submitForm(event)">
+                <div style="margin-bottom: 14px">
+                    <label class="lbl">Nama Layanan</label>
+                    <input type="text" id="nama" class="inp" required />
+                </div>
+
+                <div style="margin-bottom: 14px">
+                    <label class="lbl">Harga (Rp)</label>
+                    <input type="number" id="harga" class="inp" required />
+                </div>
+
+                <div style="margin-bottom: 14px">
+                    <label class="lbl">Deskripsi</label>
+                    <textarea id="desk" class="inp" rows="3"></textarea>
+                </div>
+
+                <div style="margin-bottom: 14px">
+                    <label class="lbl">Status</label>
+                    <select id="status" class="inp">
+                        <option value="1">Aktif</option>
+                        <option value="0">Nonaktif</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button
+                        type="button"
+                        class="btn btn-ghost"
+                        onclick="kembali()"
+                    >
+                        Batal
+                    </button>
+                    <button type="submit" class="btn btn-gold">Simpan</button>
+                </div>
+            </form>
+        </div>
+
+        <script>
+            function submitForm(e) {
+                e.preventDefault();
+
+                const data = {
+                    nama: nama.value,
+                    harga: harga.value,
+                    desk: desk.value,
+                    status: status.value,
+                };
+
+                console.log(data);
+                alert("Layanan berhasil ditambahkan!");
+
+                // redirect balik
+                window.location.href = "layanan.html";
+            }
+
+            function kembali() {
+                window.location.href = "layanan.html";
+            }
+        </script>
+    </body>
+</html>
