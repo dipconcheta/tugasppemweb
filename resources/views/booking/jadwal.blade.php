@@ -1,23 +1,86 @@
 @extends('layouts.customer')
 @section('title','Tentukan Jadwal — BarberDip')
 
+@push('styles')
+<style>
+    .cal-day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #E5E5E5;
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+    .cal-day:hover:not(.disabled):not(.other-month) {
+        background: #2a2a2a;
+        color: #C9A84C;
+        transform: scale(1.05);
+    }
+    .cal-day.selected {
+        background: #C9A84C !important;
+        color: #0A0A0A !important;
+        font-weight: 700;
+    }
+    .cal-day.disabled {
+        opacity: 0.15;
+        cursor: not-allowed;
+    }
+    .cal-day.today {
+        border: 1px solid #C9A84C;
+        color: #C9A84C;
+    }
+
+    .time-slot {
+        background: #1a1a1a;
+        border: 1px solid #2a2a2a;
+        padding: 10px;
+        text-align: center;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+        color: #E5E5E5;
+        transition: all 0.2s;
+    }
+    .time-slot:hover:not(.slot-taken):not(.slot-past) {
+        border-color: #C9A84C;
+        color: #C9A84C;
+        background: #222;
+    }
+    .time-slot.selected {
+        background: #C9A84C;
+        color: #0A0A0A;
+        font-weight: 700;
+        border-color: #C9A84C;
+    }
+    .time-slot.slot-taken, .time-slot.slot-past {
+        opacity: 0.2;
+        cursor: not-allowed;
+        text-decoration: line-through;
+        background: #000;
+    }
+</style>
+@endpush
+
 @section('content')
-<div class="fade-up" style="max-width:1100px;margin:0 auto;">
+<div class="fade-up" style="max-width:1100px;margin:0 auto; padding: 20px;">
 
-    {{-- Header --}}
+    <div style="margin-bottom: 24px;">
+        <a href="{{ route('booking.index') }}" 
+           style="color: #666; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; transition: 0.2s;"
+           onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='#666'">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            Kembali ke Pilihan Barber & Layanan
+        </a>
+    </div>
+
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px;">
-        <div>
-            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#444;margin-bottom:12px;">
-                <a href="{{ route('layanan.index') }}" style="color:#C9A84C;text-decoration:none;font-weight:600;">Layanan</a>
-                <span>›</span>
-                <a href="{{ route('barber.index',['layanan_id'=>$layanan->Id_Layanan]) }}" style="color:#C9A84C;text-decoration:none;font-weight:600;">Barber</a>
-                <span>›</span>
-                <span style="color:#666;">Jadwal</span>
-            </div>
-            <h1 class="font-display" style="font-size:38px;font-weight:700;">Tentukan Jadwal</h1>
-        </div>
+      
 
-        {{-- Barber terpilih --}}
         <div style="display:flex;align-items:center;gap:12px;background:#141414;border:1px solid #1e1e1e;border-radius:10px;padding:12px 16px;">
             <div style="width:44px;height:44px;border-radius:8px;background:#1a1a1a;border:1px solid #2a2a2a;overflow:hidden;flex-shrink:0;">
                 @if($barber->foto)
@@ -29,85 +92,58 @@
                 @endif
             </div>
             <div>
-                <p style="color:#555;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Barber Pilihan</p>
-                <p style="color:#E5E5E5;font-size:15px;font-weight:700;">{{ $barber->Nama }}</p>
+                <p style="color:#555;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase; margin:0;">Barber Pilihan</p>
+                <p style="color:#E5E5E5;font-size:15px;font-weight:700; margin:0;">{{ $barber->Nama }}</p>
             </div>
         </div>
     </div>
 
     <form method="POST" action="{{ route('booking.store') }}" id="booking-form">
         @csrf
-      <input type="hidden" name="barber_id" value="{{ $barber->Id_Barber }}">
-<input type="hidden" name="layanan_id" value="{{ $layanan->Id_Layanan }}">
+        <input type="hidden" name="Id_Barber" value="{{ $barber->Id_Barber }}">
+        <input type="hidden" name="Id_Service" value="{{ $layanan->Id_Layanan }}">
+        <input type="hidden" name="Tgl_Booking" id="input-tgl">
+        <input type="hidden" name="Jam_Booking" id="input-jam">
 
-<input type="hidden" name="Id_Barber" value="{{ $barber->Id_Barber }}">
-<input type="hidden" name="Id_Service" value="{{ $layanan->Id_Layanan }}">
- <input type="hidden" name="Tgl_Booking" id="input-tgl">
-    <input type="hidden" name="Jam_Booking" id="input-jam">
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
-
-            {{-- ── KALENDER ── --}}
+        <div style="display:grid;grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));gap:24px;align-items:start;">
             <div style="background:#141414;border:1px solid #1e1e1e;border-radius:16px;padding:28px;">
-                {{-- Nav bulan --}}
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
-                    <h3 id="cal-title" class="font-display" style="font-size:20px;font-weight:700;color:#E5E5E5;"></h3>
+                    <h3 id="cal-title" class="font-display" style="font-size:20px;font-weight:700;color:#E5E5E5; margin:0;"></h3>
                     <div style="display:flex;gap:8px;">
-                        <button type="button" onclick="changeMonth(-1)" class="btn-ghost" style="width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:7px;">
+                        <button type="button" onclick="changeMonth(-1)" class="btn-ghost" style="width:32px;height:32px;border-radius:7px; border:1px solid #222; background:none; color:#E5E5E5; cursor:pointer;">
                             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                         </button>
-                        <button type="button" onclick="changeMonth(1)" class="btn-ghost" style="width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:7px;">
+                        <button type="button" onclick="changeMonth(1)" class="btn-ghost" style="width:32px;height:32px;border-radius:7px; border:1px solid #222; background:none; color:#E5E5E5; cursor:pointer;">
                             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
                 </div>
-
-                {{-- Header hari --}}
                 <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px;">
                     @foreach(['MIN','SEN','SEL','RAB','KAM','JUM','SAB'] as $d)
                     <div style="text-align:center;font-size:11px;font-weight:700;letter-spacing:0.06em;color:#333;padding:4px 0;">{{ $d }}</div>
                     @endforeach
                 </div>
-
-                {{-- Grid hari --}}
                 <div id="cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;"></div>
             </div>
 
-            {{-- ── PILIH WAKTU ── --}}
-            <div>
-                <div style="background:#141414;border:1px solid #1e1e1e;border-radius:16px;padding:28px;margin-bottom:16px;">
-                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:22px;">
-                        <svg width="16" height="16" fill="none" stroke="#C9A84C" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <p style="font-size:16px;font-weight:700;color:#E5E5E5;">Pilih Waktu</p>
-                    </div>
-
-                    <div id="time-section">
-                        <p style="color:#333;font-size:13px;text-align:center;padding:20px 0;">Pilih tanggal terlebih dahulu</p>
-                    </div>
+            <div style="background:#141414;border:1px solid #1e1e1e;border-radius:16px;padding:28px;">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:22px;">
+                    <svg width="16" height="16" fill="none" stroke="#C9A84C" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <p style="font-size:16px;font-weight:700;color:#E5E5E5; margin:0;">Pilih Waktu</p>
                 </div>
-
-                {{-- Catatan --}}
-                <div style="background:#141414;border:1px solid #1e1e1e;border-radius:12px;padding:16px;display:flex;gap:10px;">
-                    <svg width="16" height="16" fill="none" stroke="#C9A84C" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <p style="color:#555;font-size:12.5px;line-height:1.6;">
-                        Mohon datang 10 menit sebelum jadwal reservasi Anda. Keterlambatan lebih dari 15 menit dapat membatalkan reservasi secara otomatis.
-                    </p>
+                <div id="time-section">
+                    <p style="color:#333;font-size:13px;text-align:center;padding:20px 0;">Pilih tanggal terlebih dahulu</p>
                 </div>
             </div>
         </div>
 
-        {{-- Tombol konfirmasi --}}
         <div style="margin-top:32px;display:flex;justify-content:center;">
-            <button type="button" id="btn-konfirmasi"
-                    onclick="konfirmasi()"
-                    class="btn-gold"
-                    style="padding:14px 40px;font-size:14px;letter-spacing:0.08em;border-radius:8px;opacity:0.4;pointer-events:none;display:flex;align-items:center;gap:8px;">
+            <button type="button" id="btn-konfirmasi" onclick="konfirmasi()" class="btn-gold" style="padding:14px 40px;font-size:14px;letter-spacing:0.08em;border-radius:8px;opacity:0.4;pointer-events:none;display:flex;align-items:center;gap:8px; border:none; background:#C9A84C; color:#000; font-weight:700; cursor:pointer;">
                 Konfirmasi Booking
                 <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
         </div>
     </form>
-
 </div>
 @endsection
 
@@ -117,7 +153,7 @@ const bookedSlots = @json($bookedSlots ?? []);
 let selectedDate = null;
 let selectedTime = null;
 let currentYear  = new Date().getFullYear();
-let currentMonth = new Date().getMonth(); // 0-based
+let currentMonth = new Date().getMonth();
 
 const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 
@@ -136,9 +172,10 @@ function renderCalendar() {
     const firstDay = new Date(currentYear, currentMonth, 1).getDay();
     const daysInMonth  = new Date(currentYear, currentMonth+1, 0).getDate();
     const daysInPrev   = new Date(currentYear, currentMonth, 0).getDate();
-    const today = new Date(); today.setHours(0,0,0,0);
+    
+    const today = new Date(); 
+    today.setHours(0,0,0,0);
 
-    // Prev month filler
     for (let i=0; i<firstDay; i++) {
         const d = document.createElement('div');
         d.className = 'cal-day other-month';
@@ -146,7 +183,6 @@ function renderCalendar() {
         grid.appendChild(d);
     }
 
-    // Current month
     for (let d=1; d<=daysInMonth; d++) {
         const date = new Date(currentYear, currentMonth, d);
         const el = document.createElement('div');
@@ -177,18 +213,33 @@ function selectDate(dateStr) {
 
 function renderTimeSlots() {
     const sec = document.getElementById('time-section');
-    if (!selectedDate) { sec.innerHTML = '<p style="color:#333;font-size:13px;text-align:center;padding:20px 0;">Pilih tanggal terlebih dahulu</p>'; return; }
+    if (!selectedDate) return;
+
+    const now = new Date();
+    const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    
+    const currentHour = now.getHours();
+    const currentMinute = now.getMinutes();
 
     let html = '';
     for (const [group, times] of Object.entries(timeSlots)) {
-        html += `<p style="color:#444;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">${group}</p>`;
+        html += `<p style="color:#444;font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:10px;">${group}</p>`;
         html += `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;">`;
         for (const t of times) {
-            const key   = selectedDate + ' ' + t;
+            const [slotHour, slotMinute] = t.split(':').map(Number);
+            const key = selectedDate + ' ' + t;
             const taken = bookedSlots.includes(key);
-            const sel   = selectedTime === t;
-            html += `<div class="time-slot ${taken?'slot-taken':''} ${sel?'selected':''}"
-                         onclick="${taken?'':'selectTime(\''+t+'\')'}">${t}</div>`;
+            
+            let isPast = false;
+            if (selectedDate === todayStr) {
+                if (slotHour < currentHour || (slotHour === currentHour && slotMinute <= currentMinute)) {
+                    isPast = true;
+                }
+            }
+            
+            const sel = selectedTime === t;
+            html += `<div class="time-slot ${taken ? 'slot-taken' : ''} ${isPast ? 'slot-past' : ''} ${sel ? 'selected' : ''}"
+                         onclick="${(taken || isPast) ? '' : 'selectTime(\''+t+'\')'}">${t}</div>`;
         }
         html += `</div>`;
     }
@@ -222,7 +273,6 @@ function changeMonth(dir) {
     renderCalendar();
 }
 
-// Init
 renderCalendar();
 </script>
 @endpush

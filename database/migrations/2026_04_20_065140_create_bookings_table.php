@@ -15,7 +15,7 @@ return new class extends Migration
             $table->unsignedBigInteger('Id_Barber');
             $table->date('Tgl_Booking');
             $table->time('Jam_Booking');
-            $table->enum('Status', ['pending', 'confirmed', 'completed', 'cancelled'])->default('pending');
+            $table->enum('Status', ['pending', 'confirmed', 'completed', 'cancelled']);
             $table->timestamps();
 
             $table->foreign('Id_Customer')->references('Id_Customer')->on('users')->onDelete('cascade');

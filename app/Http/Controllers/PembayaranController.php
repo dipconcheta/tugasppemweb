@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class PembayaranController extends Controller
 {
-    public function store(Request $request, $bookingId)
+    public function store(Request $request, int $bookingId)
     {
         $request->validate([
             'Metode_Pembayaran' => 'required|in:transfer,qris,cash',
@@ -18,7 +18,6 @@ class PembayaranController extends Controller
 
         $booking = Booking::where('Id_Customer', Auth::id())->findOrFail($bookingId);
 
-        // Cegah double payment
         if ($booking->pembayaran) {
             return redirect()->route('booking.riwayat')->with('error', 'Booking ini sudah dibayar.');
         }
@@ -30,7 +29,6 @@ class PembayaranController extends Controller
             'Status_Pembayaran' => $request->Metode_Pembayaran === 'cash' ? 'pending' : 'paid',
         ]);
 
-        // Update status booking
         $booking->update(['Status' => 'confirmed']);
 
         return redirect()->route('booking.riwayat')

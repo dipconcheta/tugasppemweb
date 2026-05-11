@@ -1,7 +1,18 @@
 @extends('layouts.customer')
 @section('title','Detail Booking — BarberDip')
 @section('content')
-<div class="fade-up" style="max-width:900px;margin:0 auto;">
+<div class="fade-up" style="max-width:900px;margin:0 auto; padding: 20px;">
+
+    <div style="margin-bottom: 24px;">
+        <a href="{{ route('booking.jadwal', ['barber_id' => $booking->Id_Barber, 'layanan_id' => $booking->Id_Service]) }}" 
+           style="color: #666; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; transition: 0.2s;"
+           onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='#666'">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            Kembali ke Jadwal
+        </a>
+    </div>
 
     <div style="text-align:center;margin-bottom:44px;">
         <h1 class="font-display" style="font-size:40px;font-weight:700;color:#E5E5E5;margin-bottom:12px;">Detail Booking</h1>
@@ -14,10 +25,8 @@
         @csrf
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:20px;">
 
-            {{-- KIRI: Info booking --}}
             <div style="display:flex;flex-direction:column;gap:16px;">
 
-                {{-- Layanan & Barber --}}
                 <div style="background:#141414;border:1px solid #1e1e1e;border-radius:14px;padding:22px;">
                     <p style="color:#444;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:14px;">Layanan Terpilih</p>
 
@@ -43,7 +52,6 @@
                     </div>
                 </div>
 
-                {{-- Jadwal --}}
                 <div style="background:#141414;border:1px solid #1e1e1e;border-radius:14px;padding:22px;display:flex;align-items:center;gap:16px;">
                     <div style="width:44px;height:44px;border-radius:10px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                         <svg width="20" height="20" fill="none" stroke="#C9A84C" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -59,7 +67,6 @@
                     </div>
                 </div>
 
-                {{-- Metode Pembayaran --}}
                 <div style="background:#141414;border:1px solid #1e1e1e;border-radius:14px;padding:22px;">
                     <p style="color:#E5E5E5;font-size:14px;font-weight:700;margin-bottom:14px;">Metode Pembayaran</p>
                     <div style="display:flex;flex-direction:column;gap:10px;">
@@ -83,21 +90,10 @@
                                 <p style="color:#555;font-size:11px;margin-top:2px;">GoPay, OVO, Dana</p>
                             </div>
                         </label>
-                        <label class="pay-method" id="pm-cash">
-                            <input type="radio" name="Metode_Pembayaran" value="cash" onchange="selectPM(this)">
-                            <div style="width:34px;height:34px;border-radius:8px;background:#1a1a1a;border:1px solid #252525;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                <svg width="16" height="16" fill="none" stroke="#C9A84C" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                            </div>
-                            <div style="flex:1;">
-                                <p style="color:#E5E5E5;font-size:13.5px;font-weight:700;">Cash</p>
-                                <p style="color:#555;font-size:11px;margin-top:2px;">Bayar di tempat</p>
-                            </div>
-                        </label>
                     </div>
                 </div>
             </div>
 
-            {{-- KANAN: Ringkasan pembayaran --}}
             <div style="background:#141414;border:1px solid #1e1e1e;border-radius:14px;padding:24px;position:sticky;top:72px;">
                 <p style="color:#E5E5E5;font-size:15px;font-weight:700;margin-bottom:20px;">Detail Pembayaran</p>
 
@@ -121,7 +117,7 @@
 
                 <input type="hidden" name="Total_Pembayaran" value="{{ $booking->layanan->Harga + 2000 }}">
 
-                <button type="submit" class="btn-gold" style="width:100%;padding:14px;font-size:14px;letter-spacing:0.1em;border-radius:9px;">
+                <button type="submit" class="btn-gold" style="width:100%;padding:14px;font-size:14px;letter-spacing:0.1em;border-radius:9px; cursor: pointer;">
                     BAYAR SEKARANG
                 </button>
 
@@ -136,7 +132,6 @@
 
 @push('scripts')
 <script>
-// Highlight selected payment method on load
 document.querySelector('.pay-method').classList.add('selected');
 
 function selectPM(radio) {

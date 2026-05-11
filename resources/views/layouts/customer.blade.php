@@ -56,26 +56,19 @@
         </p>
     </div>
 
-    <nav class="hidden md:flex items-center gap-2 absolute left-1/2 -translate-x-1/2">
-    <a href="{{ route('home') }}" 
-       class="flex items-center gap-2 px-4 py-2 rounded-xl transition-all {{ request()->routeIs('home') ? 'text-gold bg-gold/10 font-bold' : 'text-gray-400 hover:text-gold hover:bg-dark-muted' }}">
-        <span>Beranda</span>
-    </a>
-
-    <a href="{{ route('layanan.index') }}" 
-       class="flex items-center gap-2 px-4 py-2 rounded-xl transition-all {{ request()->routeIs('layanan*') ? 'text-gold bg-gold/10 font-bold' : 'text-gray-400 hover:text-gold hover:bg-dark-muted' }}">
-        <span>Layanan</span>
-    </a>
-
-    <a href="{{ route('barber.index') }}" 
-       class="flex items-center gap-2 px-4 py-2 rounded-xl transition-all {{ request()->routeIs('barber*') ? 'text-gold bg-gold/10 font-bold' : 'text-gray-400 hover:text-gold hover:bg-dark-muted' }}">
-        <span>Barber</span>
-    </a>
-
-    <a href="{{ route('booking.riwayat') }}" 
-       class="flex items-center gap-2 px-4 py-2 rounded-xl transition-all {{ request()->routeIs('bookings*') ? 'text-gold bg-gold/10 font-bold' : 'text-gray-400 hover:text-gold hover:bg-dark-muted' }}">
-        <span>Booking Saya</span>
-    </a>
+   <nav class="hidden md:flex items-center gap-8">
+    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'text-gold' : 'text-gray-400' }} hover:text-gold transition-colors text-sm font-bold uppercase tracking-widest">Beranda</a>
+    
+    <a href="{{ route('layanan.index') }}" class="{{ request()->routeIs('layanan.index') ? 'text-gold' : 'text-gray-400' }} hover:text-gold transition-colors text-sm font-bold uppercase tracking-widest">Layanan</a>
+    
+    <a href="{{ route('barber.index') }}" class="{{ request()->routeIs('barber.index') ? 'text-gold' : 'text-gray-400' }} hover:text-gold transition-colors text-sm font-bold uppercase tracking-widest">Barber</a>
+    
+    <a href="{{ route('booking.index') }}" 
+   class="{{ request()->routeIs('booking.index') || request()->routeIs('booking.jadwal') || request()->routeIs('booking.detail')? 'text-gold' : 'text-gray-400' }} hover:text-gold transition-colors text-sm font-bold uppercase tracking-widest">
+   Booking
+</a>
+    
+    <a href="{{ route('booking.riwayat') }}" class="{{ request()->routeIs('booking.riwayat') ? 'text-gold' : 'text-gray-400' }} hover:text-gold transition-colors text-sm font-bold uppercase tracking-widest">Riwayat</a>
 </nav>
 
     <div class="flex items-center gap-4">

@@ -2,7 +2,6 @@
 @section('title','Pilih Layanan — BarberDip')
 @section('content')
 @php 
-    // Mengambil barber_id dari URL jika user mulai dari pilih Barber dulu
     $bid = request('barber_id'); 
 @endphp
 
@@ -15,7 +14,6 @@
         </p>
     </div>
 
-    {{-- Info jika sudah pilih barber --}}
     @if($bid)
     <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:8px;padding:8px 16px;margin-bottom:32px;">
         <svg width="14" height="14" fill="none" stroke="#C9A84C" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
@@ -51,11 +49,6 @@
                 <p style="color:#666;font-size:13px;line-height:1.6;margin-bottom:16px;height:40px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">{{ $l->deskripsi }}</p>
                 @endif
 
-                {{-- 
-                    LOGIKA FIX: 
-                    Jika $bid ada -> Lanjut ke JADWAL (karena dua data sudah lengkap)
-                    Jika $bid TIDAK ada -> Ke halaman BARBER (untuk pilih barber dulu)
-                --}}
                 <a href="{{ $bid ? route('booking.jadwal', ['layanan_id' => $l->Id_Layanan, 'barber_id' => $bid]) : route('barber.index', ['layanan_id' => $l->Id_Layanan]) }}"
                    class="btn-gold"
                    style="display:block;text-align:center;padding:12px;font-size:13px;text-decoration:none;letter-spacing:0.08em;border-radius:8px;font-weight:700;">

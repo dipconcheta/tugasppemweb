@@ -1,10 +1,7 @@
 @extends('layouts.customer')
-
 @section('title', 'Beranda — BarberDip')
-
 @section('content')
 
-{{-- ======================== HERO ======================== --}}
 <section class="relative overflow-hidden flex items-center" style="min-height:550px;">
     <div class="absolute inset-0 z-0">
         <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=2070&auto=format&fit=crop" 
@@ -27,12 +24,10 @@
             </h1>
 
             <p class="text-gray-400 text-sm md:text-base mt-6 leading-relaxed max-w-sm animate-fade-in-up stagger-3">
-                Bukan sekadar pangkas biasa. Kami menghadirkan ritual perawatan pria modern dengan sentuhan klasik yang terkurasi.
-            </p>
+               Sentuhan klasik, hasil modern. Kami menciptakan penampilan yang rapi, elegan, dan berkelas untuk setiap pelanggan
 
             <div class="mt-10 flex flex-wrap items-center gap-6 animate-fade-in-up stagger-4">
-                {{-- FIX: Arahkan ke layanan.index --}}
-                <a href="{{ route('layanan.index') }}" class="btn-gold group relative inline-flex items-center gap-3 px-8 py-4 rounded-full text-xs uppercase tracking-widest overflow-hidden">
+                <a href="{{ route('booking.index') }}" class="btn-gold group relative inline-flex items-center gap-3 px-8 py-4 rounded-full text-xs uppercase tracking-widest overflow-hidden">
                     <span class="relative z-10">Booking Sekarang</span>
                     <svg class="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
@@ -50,7 +45,6 @@
     </div>
 </section>
 
-{{-- ======================== LAYANAN ======================== --}}
 <section class="px-6 py-4">
     <div class="flex items-center justify-between mb-5">
         <h2 class="font-display text-xl font-bold text-white">Layanan Kami</h2>
@@ -60,39 +54,39 @@
     @forelse($layanans->take(3) as $layanan)
         <div class="flex items-center gap-4 p-4 rounded-2xl mb-3"
              style="background:#141414;border:1px solid #2A2A2A;">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+            
+            <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0"
                  style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);">
-                <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                          d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>
-                </svg>
+                @if($layanan->gambar)
+                    <img src="{{ asset('storage/' . $layanan->gambar) }}" 
+                         alt="{{ $layanan->Nama_Layanan }}"
+                         class="w-full h-full object-cover">
+                @else
+                    <div class="w-full h-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                  d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>
+                        </svg>
+                    </div>
+                @endif
             </div>
+
             <div class="flex-1 min-w-0">
                 <p class="text-white text-sm font-bold truncate">{{ $layanan->Nama_Layanan }}</p>
                 <p class="text-gray-500 text-xs mt-0.5">{{ $layanan->deskripsi ?? 'Layanan profesional' }}</p>
             </div>
+            
             <div class="flex flex-col items-end gap-2">
                 <p class="text-gold text-sm font-bold shrink-0">
                     Rp {{ number_format($layanan->Harga, 0, ',', '.') }}
                 </p>
-                {{-- FIX: Arahkan ke pilih barber dengan membawa ID Layanan --}}
                 <a href="{{ route('barber.index', ['layanan_id' => $layanan->Id_Layanan]) }}" class="text-[10px] text-gray-400 hover:text-gold underline uppercase">Pilih</a>
             </div>
         </div>
     @empty
-        @foreach(['Haircut Classic' => 35000, 'Fade & Taper' => 45000] as $name => $price)
-            <div class="flex items-center gap-4 p-4 rounded-2xl mb-3" style="background:#141414;border:1px solid #2A2A2A;">
-                <div class="flex-1 min-w-0">
-                    <p class="text-white text-sm font-bold">{{ $name }}</p>
-                </div>
-                {{-- FIX: Placeholder arahkan ke index --}}
-                <a href="{{ route('layanan.index') }}" class="btn-gold px-4 py-2 rounded-xl text-xs uppercase tracking-wider shrink-0">Book</a>
-            </div>
-        @endforeach
     @endforelse
 </section>
 
-{{-- ======================== BOOKING TERAKHIR ======================== --}}
 @if($lastBooking)
 <section class="px-6 py-4">
     <h2 class="font-display text-xl font-bold text-white mb-4">Booking Terakhir</h2>
@@ -128,15 +122,12 @@
 </section>
 @endif
 
-{{-- ======================== CTA ======================== --}}
 <section class="px-6 py-6 mb-4">
     <div class="p-6 rounded-2xl text-center"
          style="background:linear-gradient(135deg,#1c1400,#241a00);border:1px solid rgba(201,168,76,0.3);">
         <p class="text-xs tracking-[0.3em] text-gold uppercase font-bold mb-2">Siap tampil percaya diri?</p>
         <h3 class="font-display text-xl font-bold text-white mb-4">Booking Sekarang &<br>Rasakan Perbedaannya</h3>
-        {{-- FIX: Arahkan ke layanan --}}
-        <a href="{{ route('layanan.index') }}" class="btn-gold inline-block px-8 py-3 rounded-full text-xs uppercase tracking-widest">Mulai Booking</a>
+        <a href="{{ route('booking.index') }}" class="btn-gold inline-block px-8 py-3 rounded-full text-xs uppercase tracking-widest">Mulai Booking</a>
     </div>
 </section>
-
 @endsection

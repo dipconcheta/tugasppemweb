@@ -12,7 +12,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Buat akun admin default
         User::firstOrCreate(
             ['email' => 'admin@barberdip.com'],
             [
@@ -25,7 +24,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Buat akun customer contoh
         User::firstOrCreate(
             ['email' => 'customer@barberdip.com'],
             [

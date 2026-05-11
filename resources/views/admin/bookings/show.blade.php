@@ -2,7 +2,6 @@
 @section('title', 'Detail Booking')
 @section('page-title', 'Detail Booking')
 @section('page-subtitle', 'Informasi lengkap booking #' . $booking->Id_Booking)
-
 @section('content')
 <div class="fade-up" style="max-width:680px;">
 
@@ -11,7 +10,6 @@
         Kembali ke daftar booking
     </a>
 
-    {{-- Header card --}}
     <div class="card" style="padding:22px;margin-bottom:16px;">
         <div style="display:flex;align-items:start;justify-content:space-between;margin-bottom:16px;">
             <div>
@@ -43,7 +41,6 @@
         </div>
     </div>
 
-    {{-- Pembayaran --}}
     @if($booking->pembayaran)
     <div class="card" style="padding:20px;margin-bottom:16px;">
         <p style="color:#555;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;">Pembayaran</p>
@@ -62,7 +59,6 @@
     </div>
     @endif
 
-    {{-- Update Status --}}
     @if(!in_array($booking->Status, ['completed','cancelled']))
     <div class="card" style="padding:20px;">
         <p style="color:#555;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;">Update Status Booking</p>

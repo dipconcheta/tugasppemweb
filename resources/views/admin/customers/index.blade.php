@@ -2,7 +2,6 @@
 @section('title', 'Customer')
 @section('page-title', 'Manajemen Customer')
 @section('page-subtitle', 'Daftar semua pelanggan terdaftar')
-
 @section('content')
 <div class="fade-up">
 

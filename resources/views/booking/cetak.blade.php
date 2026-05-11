@@ -9,7 +9,6 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { background: #f4f4f4; color: #111; font-family: 'Lato', sans-serif; padding: 40px 20px; }
         
-        /* Container Struk */
         .ticket { 
             background: #fff; 
             max-width: 500px; 
@@ -41,7 +40,6 @@
         .label { color: #888; font-weight: 400; }
         .value { font-weight: 700; text-align: right; color: #111; }
         
-        /* Status Styling */
         .status-pill {
             background: #f0f0f0;
             padding: 2px 10px;
@@ -71,7 +69,6 @@
 
         .footer { margin-top: 40px; text-align: center; font-size: 11px; color: #aaa; line-height: 1.6; }
         
-        /* Utility */
         .gold { color: #C9A84C; }
         .no-print { text-align: center; margin-top: 40px; }
         .btn-print { 
