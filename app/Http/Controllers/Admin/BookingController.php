@@ -76,6 +76,8 @@ class BookingController extends Controller
                   ->setPaper('a4', 'landscape');
         
         return $pdf->download('Laporan_Booking_'.now()->format('d-m-Y').'.pdf');
+
+        
     }
 
     public function show(int $id)

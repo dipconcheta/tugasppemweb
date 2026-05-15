@@ -44,17 +44,34 @@
     @if($booking->pembayaran)
     <div class="card" style="padding:20px;margin-bottom:16px;">
         <p style="color:#555;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;">Pembayaran</p>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-            <span style="color:#888;font-size:13px;">Total</span>
-            <span style="color:#C9A84C;font-weight:700;font-size:16px;">Rp {{ number_format($booking->pembayaran->Total_Pembayaran,0,',','.') }}</span>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-            <span style="color:#888;font-size:13px;">Metode</span>
-            <span style="color:#ccc;font-size:13px;text-transform:uppercase;">{{ $booking->pembayaran->Metode_Pembayaran }}</span>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span style="color:#888;font-size:13px;">Status Pembayaran</span>
-            <span class="badge b-{{ $booking->pembayaran->Status_Pembayaran }}">{{ ucfirst($booking->pembayaran->Status_Pembayaran) }}</span>
+        
+        <div style="display:flex;gap:20px;">
+            <div style="flex:1;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                    <span style="color:#888;font-size:13px;">Total</span>
+                    <span style="color:#C9A84C;font-weight:700;font-size:16px;">Rp {{ number_format($booking->pembayaran->Total_Pembayaran,0,',','.') }}</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                    <span style="color:#888;font-size:13px;">Metode</span>
+                    <span style="color:#ccc;font-size:13px;text-transform:uppercase;">{{ $booking->pembayaran->Metode_Pembayaran }}</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="color:#888;font-size:13px;">Status Pembayaran</span>
+                    <span class="badge b-{{ $booking->pembayaran->Status_Pembayaran }}">{{ ucfirst($booking->pembayaran->Status_Pembayaran) }}</span>
+                </div>
+            </div>
+
+            @if($booking->pembayaran->Bukti_Pembayaran)
+            <div style="flex-shrink:0;">
+                <p style="color:#444;font-size:9px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">Bukti Transfer</p>
+                <a href="{{ asset('storage/' . $booking->pembayaran->Bukti_Pembayaran) }}" target="_blank">
+                    <img src="{{ asset('storage/' . $booking->pembayaran->Bukti_Pembayaran) }}" 
+                         alt="Bukti Pembayaran" 
+                         style="width:100px; height:100px; object-fit:cover; border-radius:8px; border:1px solid #1a1a1a; cursor:pointer;"
+                         title="Klik untuk memperbesar">
+                </a>
+            </div>
+            @endif
         </div>
     </div>
     @endif
@@ -71,6 +88,7 @@
                 <option value="cancelled" {{ $booking->Status=='cancelled' ?'selected':'' }}>Cancelled</option>
             </select>
             <button type="submit" class="btn btn-gold">Simpan</button>
+
         </form>
     </div>
     @endif

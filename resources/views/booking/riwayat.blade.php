@@ -72,12 +72,7 @@
             </span>
 
             <div style="display:flex;gap:8px;">
-                @if($b->Status === 'pending')
-                <a href="{{ route('booking.detail', $b->Id_Booking) }}"
-                   class="btn-gold" style="padding:8px 16px;font-size:12px;text-decoration:none;letter-spacing:0.06em;border-radius:7px; background: #C9A84C; color: #000; font-weight: 700;">
-                    Detail
-                </a>
-                @endif
+               
 
                 @if($b->Status === 'confirmed' || $b->Status === 'completed')
                 <a href="{{ route('booking.cetak', $b->Id_Booking) }}" target="_blank"

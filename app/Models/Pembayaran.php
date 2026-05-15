@@ -13,6 +13,8 @@ class Pembayaran extends Model
         'Total_Pembayaran',
         'Metode_Pembayaran',
         'Status_Pembayaran',
+        'Bukti_Pembayaran',
+
     ];
 
     public function booking()
